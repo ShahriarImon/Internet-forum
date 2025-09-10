@@ -11,12 +11,13 @@ import {
 
 import * as actions from "@/actions";
 import { useFormState } from "react-dom";
+import FormSubmitButton from "../common/form-submit-button";
 
 export default function TopicCreateForm() {
   const [formState, action] = useFormState(actions.createTopic, {
     error: {},
   });
-  console.log("error:", formState);
+
   return (
     <Popover placement="left">
       <PopoverTrigger>
@@ -45,7 +46,7 @@ export default function TopicCreateForm() {
             {formState?.error?._form && (
               <p className="text-red-600">{formState?.error?._form}</p>
             )}
-            <Button type="submit">Submit</Button>
+            <FormSubmitButton>Save</FormSubmitButton>
           </div>
         </form>
       </PopoverContent>

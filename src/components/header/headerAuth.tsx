@@ -1,6 +1,6 @@
 "use client";
 import { useSession } from "next-auth/react";
-import * as actions from "@/action";
+
 import {
   NavbarItem,
   Button,
@@ -9,10 +9,10 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from "@nextui-org/react";
+import { signIn, signOut } from "@/actions";
 
 export default function HeaderAuth() {
   const session = useSession();
-  console.log("session:", session);
 
   let authContent: React.ReactNode;
   if (session.status === "loading") {
@@ -25,7 +25,7 @@ export default function HeaderAuth() {
         </PopoverTrigger>
         <PopoverContent>
           <div className="p-2">
-            <form action={actions.signOut}>
+            <form action={signOut}>
               <Button type="submit">Sign Out</Button>
             </form>
           </div>
@@ -36,7 +36,7 @@ export default function HeaderAuth() {
     authContent = (
       <>
         <NavbarItem>
-          <form action={actions.signIn}>
+          <form action={signIn}>
             <Button type="submit" color="secondary" variant="bordered">
               Sign In
             </Button>
@@ -44,7 +44,7 @@ export default function HeaderAuth() {
         </NavbarItem>
 
         <NavbarItem>
-          <form action={actions.signIn}>
+          <form action={signIn}>
             <Button type="submit" color="primary" variant="flat">
               Sign Up
             </Button>
